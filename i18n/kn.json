@@ -1,8 +1,10 @@
 {
 	"@metadata": {
 		"authors": [
-			"Nayvik"
+			"Nayvik",
+			"Srf123"
 		]
 	},
-	"sd_browsedata_other": "ಇತರ"
+	"sd_browsedata_other": "ಇತರ",
+	"sd_browsedata_or": "ಅಥವಾ"
 }
