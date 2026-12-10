@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-11-27
+
+Adds two options for category pages in `#drilldowninfo` and fixes several problems in `Special:BrowseData`, including support for MediaWiki 1.45 and background jobs.
+
+### Added
+
+- Add the parameter `sort=modified` to `#drilldowninfo` to list the pages of a category with the most recently changed page first [`35b2e2b`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/35b2e2b) ([#158](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/158))
+- Add the parameter `results per page` to `#drilldowninfo` to set the number of results per page of `Special:BrowseData` for a category [`65ba30a`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/65ba30a)
+
+### Changed
+
+- Document that only statements without an implicit commit may be run for temporary tables inside a job [`a72f090`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/a72f090) ([#163](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/163))
+
+### Fixed
+
+- Fix background jobs (e.g. `smw.changePropagationUpdate`) failing with `SAVEPOINT ... does not exist` for pages that include `Special:BrowseData` on MySQL 8 [`d6abecb`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/d6abecb) ([#163](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/163))
+- Fix `Special:BrowseData` listing a page several times when it belongs to several categories or matches several filter values [`3c78d30`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/3c78d30) ([#157](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/157))
+- Fix the `#drilldowninfo` info box showing numbers instead of filter names and none of their settings, and an empty "Title" row [`5165909`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/5165909) ([#157](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/157))
+- Fix `Special:BrowseData` failing with `Unknown column 'cl.cl_to'` on MediaWiki 1.45 and later [`aad00df`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/aad00df) ([#143](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/143))
+- Fix wrong results when combining a filter that includes "None" with other filters, and a wrong search term being matched to a multi-value filter [`5dd5d3e`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/5dd5d3e) ([#150](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/150))
+- Fix `Special:BrowseData` without a selected category and several smaller type and null-check problems found by static analysis [`9af54d3`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/9af54d3) ([#150](https://github.com/SemanticMediaWiki/SemanticDrilldown/issues/150))
+
 ## [5.0.2] - 2026-06-11
 
 Patch release fixing apostrophe handling in filter parameters, DROP privilege requirement, and config resolution during web-based upgrades.
@@ -47,7 +69,8 @@ Initial stable release. Establishes release management and changelog baseline.
 - Update docker-compose-ci submodule [`49c10d9`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/49c10d9)
 - Migrate to DOCSMP attributes file, add CONTRIBUTING guide [`0e13037`](https://github.com/SemanticMediaWiki/SemanticDrilldown/commit/0e13037)
 
-[Unreleased]: https://github.com/SemanticMediaWiki/SemanticDrilldown/compare/5.0.2...HEAD
+[Unreleased]: https://github.com/SemanticMediaWiki/SemanticDrilldown/compare/5.1.0...HEAD
+[5.1.0]: https://github.com/SemanticMediaWiki/SemanticDrilldown/compare/5.0.2...5.1.0
 [5.0.2]: https://github.com/SemanticMediaWiki/SemanticDrilldown/compare/5.0.1...5.0.2
 [5.0.1]: https://github.com/SemanticMediaWiki/SemanticDrilldown/compare/5.0.0...5.0.1
 [5.0.0]: https://github.com/SemanticMediaWiki/SemanticDrilldown/releases/tag/5.0.0

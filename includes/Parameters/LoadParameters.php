@@ -21,10 +21,12 @@ class LoadParameters {
 			Header::PAGE_PROPERTY_NAME,
 			Footer::PAGE_PROPERTY_NAME,
 			Filters::PAGE_PROPERTY_NAME,
-			DisplayParametersList::PAGE_PROPERTY_NAME
+			DisplayParametersList::PAGE_PROPERTY_NAME,
+			Sort::PAGE_PROPERTY_NAME,
+			ResultsPerPage::PAGE_PROPERTY_NAME
 		] );
 
-		if ( empty( $properties ) ) {
+		if ( $properties === [] ) {
 			return new Parameters();
 		}
 
@@ -36,7 +38,9 @@ class LoadParameters {
 			Header::fromPropertyValue( $get( Header::PAGE_PROPERTY_NAME ) )->value,
 			Footer::fromPropertyValue( $get( Footer::PAGE_PROPERTY_NAME ) )->value,
 			Filters::fromPropertyValue( $get( Filters::PAGE_PROPERTY_NAME ) ),
-			DisplayParametersList::fromPropertyValue( $get( DisplayParametersList::PAGE_PROPERTY_NAME ) )
+			DisplayParametersList::fromPropertyValue( $get( DisplayParametersList::PAGE_PROPERTY_NAME ) ),
+			Sort::fromPropertyValue( $get( Sort::PAGE_PROPERTY_NAME ) )->value,
+			ResultsPerPage::fromPropertyValue( $get( ResultsPerPage::PAGE_PROPERTY_NAME ) )->value
 		);
 	}
 }

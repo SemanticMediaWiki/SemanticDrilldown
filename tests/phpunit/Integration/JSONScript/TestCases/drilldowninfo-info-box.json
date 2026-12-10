@@ -1,0 +1,94 @@
+{
+	"description": "the #drilldowninfo info box shows the configured filter names and settings (issue #157)",
+	"setup": [
+		{
+			"namespace": "SMW_NS_PROPERTY",
+			"page": "InfoBoxStatus",
+			"contents": "[[Has type::Text]]"
+		},
+		{
+			"namespace": "NS_CATEGORY",
+			"page": "InfoBoxCategory",
+			"contents": "{{#drilldowninfo: filters=Status (property=InfoBoxStatus),Reference date (property=InfoBoxStatus)}}"
+		},
+		{
+			"namespace": "NS_CATEGORY",
+			"page": "InfoBoxSortedCategory",
+			"contents": "{{#drilldowninfo: filters=Status (property=InfoBoxStatus)|sort=modified}}"
+		},
+		{
+			"namespace": "NS_CATEGORY",
+			"page": "InfoBoxResultsPerPageCategory",
+			"contents": "{{#drilldowninfo: filters=Status (property=InfoBoxStatus)|results per page=25}}"
+		}
+	],
+	"tests": [
+		{
+			"type": "parser",
+			"about": "filter names are shown instead of their positions",
+			"subject": "Category:InfoBoxCategory",
+			"assert-output": {
+				"to-contain": [
+					"<td class=\"drilldownFilterName\">Status</td>",
+					"<td class=\"drilldownFilterName\">Reference date</td>",
+					"property = <a href=\"/index.php/Property:InfoBoxStatus\""
+				],
+				"not-contain": [
+					"<td class=\"drilldownFilterName\">0</td>",
+					"<td class=\"drilldownFilterName\">1</td>"
+				]
+			}
+		},
+		{
+			"type": "parser",
+			"about": "the sort parameter is shown",
+			"subject": "Category:InfoBoxSortedCategory",
+			"assert-output": {
+				"to-contain": [
+					"<td colspan=\"2\">Sort</td>",
+					"<td colspan=\"2\">modified</td>"
+				]
+			}
+		},
+		{
+			"type": "parser",
+			"about": "no sort row if no sort parameter is given",
+			"subject": "Category:InfoBoxCategory",
+			"assert-output": {
+				"not-contain": [
+					"<td colspan=\"2\">Sort</td>"
+				]
+			}
+		},
+		{
+			"type": "parser",
+			"about": "the results per page parameter is shown",
+			"subject": "Category:InfoBoxResultsPerPageCategory",
+			"assert-output": {
+				"to-contain": [
+					"<td colspan=\"2\">Results per page</td>",
+					"<td colspan=\"2\">25</td>"
+				]
+			}
+		},
+		{
+			"type": "parser",
+			"about": "no results per page row if no such parameter is given",
+			"subject": "Category:InfoBoxCategory",
+			"assert-output": {
+				"not-contain": [
+					"<td colspan=\"2\">Results per page</td>"
+				]
+			}
+		}
+	],
+	"settings": {
+		"wgArticlePath": "/index.php/$1",
+		"wgLang": "en"
+	},
+	"meta": {
+		"version": "2",
+		"is-incomplete": false,
+		"debug": false
+	}
+}
