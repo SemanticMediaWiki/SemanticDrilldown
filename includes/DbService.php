@@ -242,7 +242,6 @@ END;
 			[
 				'p.page_namespace' => NS_CATEGORY,
 				'pp.pp_propname' => 'showindrilldown',
-				'pp.pp_value' => 'y'
 			],
 			self::class . '::getOnlyExplicitlyShownCategories',
 			[ 'ORDER BY' => 'p.page_title' ],
@@ -334,7 +333,6 @@ END;
 			[
 				'page_namespace' => NS_CATEGORY,
 				'pp_propname' => [ 'hidefromdrilldown', 'showindrilldown' ],
-				'pp_value' => 'y',
 			],
 			__METHOD__,
 			[],

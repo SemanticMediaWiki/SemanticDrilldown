@@ -94,8 +94,15 @@ class UtilsTest extends TestCase {
 		$result = Utils::addMagicWordLanguage( $magicWords, $langCode );
 
 		$this->assertTrue( $result );
-		$this->assertEquals( [ 0, '__HIDEFROMDRILLDOWN__' ], $magicWords['MAG_HIDEFROMDRILLDOWN'] );
-		$this->assertEquals( [ 0, '__SHOWINDRILLDOWN__' ], $magicWords['MAG_SHOWINDRILLDOWN'] );
+		$this->assertEquals( [ 0, '__HIDEFROMDRILLDOWN__' ], $magicWords['hidefromdrilldown'] );
+		$this->assertEquals( [ 0, '__SHOWINDRILLDOWN__' ], $magicWords['showindrilldown'] );
+	}
+
+	public function testAddDoubleUnderscoreIDs() {
+		$ids = [ 'notoc' ];
+		Utils::addDoubleUnderscoreIDs( $ids );
+
+		$this->assertEquals( [ 'notoc', 'hidefromdrilldown', 'showindrilldown' ], $ids );
 	}
 
 	/**

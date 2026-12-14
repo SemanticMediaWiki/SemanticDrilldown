@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix `__HIDEFROMDRILLDOWN__` and `__SHOWINDRILLDOWN__` showing as text and being ignored on pages that MediaWiki parses with Parsoid, the default from MediaWiki 1.47
+
 ## [5.1.0] - 2026-11-27
 
 Adds two options for category pages in `#drilldowninfo` and fixes several problems in `Special:BrowseData`, including support for MediaWiki 1.45 and background jobs.

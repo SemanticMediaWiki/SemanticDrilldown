@@ -4,7 +4,6 @@ namespace SD;
 
 use ALItem;
 use ALRow;
-use MediaWiki\MediaWikiServices;
 use SMW\SQLStore\SQLStore;
 
 /**
@@ -101,14 +100,15 @@ class Utils {
 	}
 
 	/**
-	 * Register magic-word variable IDs
+	 * Register __HIDEFROMDRILLDOWN__ and __SHOWINDRILLDOWN__ as behavior switches. Both
+	 * the legacy parser and Parsoid then remove them from the page and store them in
+	 * page_props under their IDs, which is where DbService looks for them.
 	 *
-	 * @return bool true or false
+	 * @param string[] &$doubleUnderscoreIDs
 	 */
-	public static function addMagicWordVariableIDs( &$magicWordVariableIDs ) {
-		$magicWordVariableIDs[] = 'MAG_HIDEFROMDRILLDOWN';
-		$magicWordVariableIDs[] = 'MAG_SHOWINDRILLDOWN';
-		return true;
+	public static function addDoubleUnderscoreIDs( array &$doubleUnderscoreIDs ) {
+		$doubleUnderscoreIDs[] = 'hidefromdrilldown';
+		$doubleUnderscoreIDs[] = 'showindrilldown';
 	}
 
 	/**
@@ -117,29 +117,8 @@ class Utils {
 	 * @return bool true or false
 	 */
 	public static function addMagicWordLanguage( &$magicWords, $langCode ) {
-		$magicWords['MAG_HIDEFROMDRILLDOWN'] = [ 0, '__HIDEFROMDRILLDOWN__' ];
-		$magicWords['MAG_SHOWINDRILLDOWN'] = [ 0, '__SHOWINDRILLDOWN__' ];
-		return true;
-	}
-
-	/**
-	 * Set values in the page_props table based on the presence of the
-	 * 'HIDEFROMDRILLDOWN' and 'SHOWINDRILLDOWN' magic words in a page
-	 *
-	 * @return bool true or false
-	 */
-	public static function handleShowAndHide( &$parser, &$text ) {
-		$factory = MediaWikiServices::getInstance()->getMagicWordFactory();
-		$mw_hide = $factory->get( 'MAG_HIDEFROMDRILLDOWN' );
-		$mw_show = $factory->get( 'MAG_SHOWINDRILLDOWN' );
-
-		$parserOutput = $parser->getOutput();
-		if ( $mw_hide->matchAndRemove( $text ) ) {
-			$parserOutput->setPageProperty( 'hidefromdrilldown', 'y' );
-		}
-		if ( $mw_show->matchAndRemove( $text ) ) {
-			$parserOutput->setPageProperty( 'showindrilldown', 'y' );
-		}
+		$magicWords['hidefromdrilldown'] = [ 0, '__HIDEFROMDRILLDOWN__' ];
+		$magicWords['showindrilldown'] = [ 0, '__SHOWINDRILLDOWN__' ];
 		return true;
 	}
 
