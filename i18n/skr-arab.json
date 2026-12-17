@@ -1,0 +1,36 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"semanticdrilldown-desc": "معنوی ڈیٹا وچ گھمݨ پھرݨ واسطے ڈرل ڈاؤن انٹرفیس",
+	"specialpages-group-sd_group": "معنوی ڈرل ڈاؤن",
+	"browsedata": "ڈیٹا ݙیکھو",
+	"sd_browsedata_choosecategory": "ونکی چݨو",
+	"sd_browsedata_viewcategory": "ونکی ݙیکھو",
+	"sd_browsedata_docu": "اپݨے نتیجے محدود کرݨ واسطے ہیٹھ ہک یا زیادہ شئیں تے کلک کرو۔",
+	"sd_browsedata_subcategory": "ذیلی ونکی",
+	"sd_browsedata_other": "ٻیا",
+	"sd_browsedata_none": "کوئی وی کائنی",
+	"sd_browsedata_filterbyvalue": "ایں قدر دے مطابق فلٹر کرو",
+	"sd_browsedata_filterbysubcategory": "ایں ذیلی ونکی دے مطابق فلٹر کرو",
+	"sd_browsedata_otherfilter": "ایں فلٹر واسطے ٻئی قدر رکھݨ آلے ورقے ݙکھاؤ",
+	"sd_browsedata_nonefilter": "ایں فلٹر واسطے کوئی قدر نہ رکھݨ آلے ورقے ݙکھاؤ",
+	"sd_browsedata_or": "یا",
+	"sd_browsedata_removefilter": "ایہ فلٹر ہٹاؤ",
+	"sd_browsedata_removesubcategoryfilter": "ایہ ذیلی ونکی فلٹر ہٹاؤ",
+	"sd_browsedata_resetfilters": "فلٹر ری سیٹ کرو",
+	"sd_browsedata_addanothervalue": "ٻئی قدر شامل کرݨ واسطے تیر تے کلک کرو",
+	"sd_browsedata_daterangestart": "شروع:",
+	"sd_browsedata_daterangeend": "چھیکڑ:",
+	"sd_browsedata_novalues": "ایں فلٹر کیتے کوئی قدر کائنی",
+	"sd_createfilter_usepropertyvalues": "فلٹر کیتے ایں خاصیت دیاں ساریاں قدراں ورتو",
+	"sd_createfilter_usecategoryvalues": "ایں ونکی توں فلٹر کیتے قدراں گھنو:",
+	"sd_createfilter_requirefilter": "ایندے ݙکھاوݨ توں پہلے ٻیا فلٹر چݨݨا درکار ہے:",
+	"sd-pageschemas-filter": "فلٹر",
+	"sd-pageschemas-values": "قدراں",
+	"sd_browsedata_search": "ڳولو",
+	"sd_displayparameters_with_unknown_format": "نامعلوم فارمیٹ آلے ݙکھاوݨ پیرامیٹر",
+	"sd_displayparameters_with_unsupported_format": "اݨ سپورٹ شدہ فارمیٹ آلے ݙکھاوݨ پیرامیٹر"
+}
