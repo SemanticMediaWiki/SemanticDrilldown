@@ -54,9 +54,8 @@
 	},
 	"Hooks": {
 		"AdminLinks": "SD\\Utils::addToAdminLinks",
-		"MagicWordwgVariableIDs": "SD\\Utils::addMagicWordVariableIDs",
+		"GetDoubleUnderscoreIDs": "SD\\Utils::addDoubleUnderscoreIDs",
 		"MakeGlobalVariablesScript": "SD\\Utils::setGlobalJSVariables",
-		"ParserAfterTidy": "SD\\Utils::handleShowAndHide",
 		"PageSchemasRegisterHandlers": "SD\\PageSchemas::registerClass",
 		"ParserFirstCallInit": "SD\\Services::onParserFirstCallInit",
 		"UnitTestsList": "SD\\Utils::onUnitTestsList"
