@@ -1,0 +1,61 @@
+{
+	"description": "BrowseData shows a filter whose values are taken from a category",
+	"setup": [
+		{
+			"namespace": "SMW_NS_PROPERTY",
+			"page": "FromCatPage",
+			"contents": "[[Has type::Page]]"
+		},
+		{
+			"page": "FromCatValue",
+			"contents": "[[Category:FromCatValues]]"
+		},
+		{
+			"namespace": "NS_CATEGORY",
+			"page": "FromCatCategory",
+			"contents": "{{#drilldowninfo: filters=Choice (property=FromCatPage, category=FromCatValues)|display parameters=format=list}}"
+		},
+		{
+			"page": "FromCatListed",
+			"contents": "[[Category:FromCatCategory]] [[FromCatPage::FromCatValue]]"
+		},
+		{
+			"page": "FromCatUnlisted",
+			"contents": "[[Category:FromCatCategory]] [[FromCatPage::FromCatElse]]"
+		},
+		{
+			"page": "FromCatWithout",
+			"contents": "[[Category:FromCatCategory]]"
+		}
+	],
+	"tests": [
+		{
+			"type": "special",
+			"about": "the value from the category and the entries for other and no value are offered",
+			"special-page": {
+				"page": "BrowseData",
+				"query-parameters": "FromCatCategory",
+				"request-parameters": {}
+			},
+			"assert-output": {
+				"to-contain": [
+					"FromCatValue&nbsp;(1)",
+					"Choice=_other",
+					"Choice=_none"
+				]
+			}
+		}
+	],
+	"settings": {
+		"smwgNamespacesWithSemanticLinks": {
+			"NS_MAIN": true,
+			"SMW_NS_PROPERTY": true,
+			"NS_CATEGORY": true
+		}
+	},
+	"meta": {
+		"version": "2",
+		"is-incomplete": false,
+		"debug": false
+	}
+}

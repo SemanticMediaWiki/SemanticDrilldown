@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix `Special:BrowseData` failing with a database error for a filter with `category=`
+
 ## [5.1.0] - 2026-11-27
 
 Adds two options for category pages in `#drilldowninfo` and fixes several problems in `Special:BrowseData`, including support for MediaWiki 1.45 and background jobs.
