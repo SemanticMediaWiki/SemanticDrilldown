@@ -205,7 +205,10 @@ END;
 			}
 		}
 		if ( $af->filter->allowedValues() != null ) {
-			$or_values = $af->filter->allowedValues();
+			$or_values = new PossibleFilterValues( array_map(
+				static fn ( $value ) => new PossibleFilterValue( (string)$value ),
+				$af->filter->allowedValues()
+			) );
 		} else {
 			$or_values = $af->getAllOrValues( $this->query->category() );
 		}

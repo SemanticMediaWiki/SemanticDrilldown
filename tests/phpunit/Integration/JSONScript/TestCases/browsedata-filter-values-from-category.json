@@ -44,6 +44,27 @@
 					"Choice=_none"
 				]
 			}
+		},
+		{
+			"type": "special",
+			"about": "a value from the category can be applied",
+			"special-page": {
+				"page": "BrowseData",
+				"query-parameters": "FromCatCategory",
+				"request-parameters": {
+					"Choice": "FromCatValue"
+				}
+			},
+			"assert-output": {
+				"to-contain": [
+					"title=\"FromCatListed\"",
+					"Choice[1]=_none"
+				],
+				"not-contain": [
+					"title=\"FromCatUnlisted\"",
+					"title=\"FromCatWithout\""
+				]
+			}
 		}
 	],
 	"settings": {
