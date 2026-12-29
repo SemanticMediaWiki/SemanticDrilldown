@@ -115,6 +115,23 @@ class BuildFiltersTest extends TestCase {
 	// ---------------------------------------------------------------------------
 
 	/** Tests – parser-function driven filters (#drilldowninfo) */
+	public function testIgnoresIncompleteFiltersFromParserParametersAndPageProperties(): void {
+		$parsed = new Filters( 'Missing(category=Values), Blank(property= ), Complete(property=0)' );
+		$stored = Filters::fromPropertyValue( serialize( [
+			'Missing' => [ 'category' => 'Values' ],
+			'Blank' => [ 'property' => '  ' ],
+			'Complete' => [ 'property' => '0' ],
+		] ) );
+
+		foreach ( [ $parsed, $stored ] as $parameters ) {
+			$calls = [];
+			$buildFilters = new BuildFilters( $this->makeFilterSpy( $calls ), $this->makeNoSchema() );
+			$result = $buildFilters( 'TestCategory', $parameters );
+			$this->assertCount( 1, $result );
+			$this->assertSame( [ [ 'Complete', '0', null, null, null ] ], $calls );
+		}
+	}
+
 	public function testBuildsOneFilterFromFilterParameter(): void {
 		$calls = [];
 		$bf = new BuildFilters( $this->makeFilterSpy( $calls ), $this->makeNoSchema() );

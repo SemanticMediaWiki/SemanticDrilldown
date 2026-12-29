@@ -10,6 +10,7 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 - Fix `Special:BrowseData` failing with a database error for a filter with `category=`
 - Fix `Special:BrowseData` failing with an error after selecting a value of a filter with `category=`
+- Ignore filters without a property in `#drilldowninfo` and `Special:BrowseData`.
 
 ## [5.1.0] - 2026-11-27
 

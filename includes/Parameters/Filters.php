@@ -42,8 +42,12 @@ class Filters extends Parameter implements IteratorAggregate {
 	public function getIterator(): Generator {
 		foreach ( $this->filters as $name => $settings ) {
 			$value = static fn ( $key ) => array_key_exists( $key, $settings ) ? $settings[ $key ] : null;
+			$property = $value( 'property' );
+			if ( $property === null || trim( $property ) === '' ) {
+				continue;
+			}
 			yield new Filter( $name,
-				$value( 'property' ),
+				$property,
 				$value( 'category' ),
 				$value( 'requires' ),
 				$value( 'int' )
