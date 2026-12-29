@@ -1,0 +1,50 @@
+{
+	"description": "incomplete drilldown filters are ignored",
+	"setup": [
+		{
+			"namespace": "SMW_NS_PROPERTY",
+			"page": "SDCompleteFilterColor",
+			"contents": "[[Has type::Text]]"
+		},
+		{
+			"namespace": "NS_CATEGORY",
+			"page": "SDIncompleteFilterCategory",
+			"contents": "{{#drilldowninfo: filters=Missing (category=Values), Empty (property=), Color (property=SDCompleteFilterColor)|display parameters=format=list}}"
+		},
+		{
+			"page": "SDCompleteFilterResult",
+			"contents": "[[Category:SDIncompleteFilterCategory]]{{#set: SDCompleteFilterColor=Blue}}"
+		},
+		{
+			"page": "SDUnmatchedFilterResult",
+			"contents": "[[Category:SDIncompleteFilterCategory]]{{#set: SDCompleteFilterColor=Red}}"
+		}
+	],
+	"tests": [
+		{
+			"type": "special",
+			"about": "BrowseData keeps the valid filter when other filters have no property",
+			"special-page": {
+				"page": "BrowseData",
+				"query-parameters": "SDIncompleteFilterCategory",
+				"request-parameters": {
+					"Color": "Blue"
+				}
+			},
+			"assert-output": {
+				"to-contain": [
+					"<a href=\"/index.php/SDCompleteFilterResult\" title=\"SDCompleteFilterResult\">SDCompleteFilterResult</a>"
+				]
+			}
+		}
+	],
+	"settings": {
+		"wgArticlePath": "/index.php/$1",
+		"wgLang": "en"
+	},
+	"meta": {
+		"version": "2",
+		"is-incomplete": false,
+		"debug": false
+	}
+}
